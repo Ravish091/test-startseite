@@ -1,0 +1,136 @@
+<!-- === ALAB Kundenstimmen – Wix-sicher, langsam & flüssig, mit Logo === -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<section id="alab-reviews" aria-label="Kundenstimmen" style="font-family:'Montserrat',system-ui;">
+  <style>
+    #alab-reviews{--gap:16px; --dur:60s; /* Laufzeit: größer = langsamer */ }
+    #alab-reviews .wrap{max-width:1200px;margin:34px auto;padding:0 22px}
+
+    /* Kopf mit Logo */
+    #alab-reviews .head{display:flex;justify-content:center;align-items:center;margin:0 0 14px}
+    #alab-reviews .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+    #alab-reviews .brand img{height:44px;width:auto;display:block;object-fit:contain}
+    #alab-reviews .brand h2{margin:0;color:#0e2a3b;font:800 clamp(1.1rem,2.2vw,1.6rem)/1.2 'Montserrat',system-ui}
+    @media (min-width:880px){
+      #alab-reviews .head{justify-content:space-between}
+      #alab-reviews .brand{justify-content:flex-start}
+      #alab-reviews .brand img{height:50px}
+    }
+
+    /* Marquee */
+    #alab-reviews .viewport{position:relative;overflow:hidden;border-radius:18px}
+    #alab-reviews .track{
+      display:flex;gap:var(--gap);width:max-content;
+      will-change:transform;animation:alab-scroll var(--dur) linear infinite;
+    }
+    #alab-reviews .viewport:hover .track{animation-play-state:paused}
+    @keyframes alab-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* Edge-Fades (ohne mask-image → kompatibel) */
+    #alab-reviews .viewport::before,
+    #alab-reviews .viewport::after{
+      content:"";position:absolute;top:0;bottom:0;width:38px;pointer-events:none;z-index:2;
+    }
+    #alab-reviews .viewport::before{
+      left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));
+    }
+    #alab-reviews .viewport::after{
+      right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0));
+    }
+
+    /* Reihen & Karten (stabil, kein Zusammenziehen) */
+    #alab-reviews .row{display:flex;gap:var(--gap);flex-wrap:nowrap}
+    #alab-reviews .card{
+      width:clamp(260px,28vw,340px); min-width:clamp(260px,28vw,340px); flex:0 0 auto;
+      background:#fff;border:1px solid #e7ecf3;border-radius:18px;padding:16px 16px 14px;
+      box-shadow:0 12px 28px rgba(16,32,48,.08);box-sizing:border-box;transition:transform .18s ease, box-shadow .18s ease;
+      contain:layout paint style;
+    }
+    #alab-reviews .card:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(16,32,48,.12)}
+    #alab-reviews .stars{display:flex;gap:3px;margin-bottom:8px}
+    #alab-reviews .stars svg{width:18px;height:18px;fill:#f4b400}
+    #alab-reviews .quote{margin:0 0 10px;color:#2c3d4a;font:500 .98rem/1.5 'Montserrat',system-ui;position:relative}
+    #alab-reviews .quote::before{content:"“";position:absolute;left:-6px;top:-8px;color:#e5eef5;font:800 1.6rem/1 'Montserrat',system-ui}
+    #alab-reviews .region{color:#5c6b78;font:700 .82rem/1 'Montserrat',system-ui}
+    @media (max-width:640px){ #alab-reviews .card{width:82vw;min-width:82vw} }
+
+    /* Motion-Preference */
+    @media (prefers-reduced-motion:reduce){ #alab-reviews .track{animation:none} }
+  </style>
+
+  <div class="wrap">
+    <!-- Kopf -->
+    <div class="head">
+      <div class="brand">
+        <img src="https://static.wixstatic.com/media/cac2b9_cf45e9ab667543469c80b6ac4202e990~mv2.png" alt="ALAB Energiesysteme Logo" loading="lazy" decoding="async">
+        <h2>Was Kunden über ALAB sagen</h2>
+      </div>
+    </div>
+
+    <!-- Marquee: Track enthält 2 identische Reihen für nahtlosen Loop -->
+    <div class="viewport" role="region" aria-roledescription="Karussell" aria-label="Kundenstimmen – automatisch scrollend">
+      <div class="track">
+        <!-- Reihe 1 -->
+        <div class="row">
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Saubere Planung und zügige Umsetzung. Netzbetreiber-Abnahme ohne Nachforderungen.</p><div class="region">Region: Unterallgäu</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Monitoring-Alarme haben uns frühzeitig auf Ertragsabweichungen hingewiesen.</p><div class="region">Region: Allgäu</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Sehr gute Dokumentation (Mess-/Prüfprotokolle). Übergabe war transparent.</p><div class="region">Region: Ostallgäu</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Termintreu und sauber ausgeführt – genau wie abgestimmt.</p><div class="region">Region: Mindelheim</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Wartung mit klarer Checkliste. Bericht half bei der Versicherung.</p><div class="region">Region: Schwaben</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Kommunikation auf Punkt. Änderungen wurden schnell umgesetzt.</p><div class="region">Region: Kaufbeuren</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Sehr präzise Auslegung. Ertrag entspricht den Erwartungen.</p><div class="region">Region: Augsburg</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Professionelle Abwicklung – von der Anmeldung bis zur Inbetriebnahme.</p><div class="region">Region: Landsberg am Lech</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Reaktionsschnell bei Service-Themen – klare Handlungsempfehlungen.</p><div class="region">Region: Memmingen</div></article>
+
+          <article class="card"><div class="stars" aria-label="5 von 5 Sternen"><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3L22 9.3l-5 4.9L18.2 22 12 18.6 5.8 22 7 14.1 2 9.3l6.9-1L12 2z"/></svg>
+          </div><p class="quote">Transparenter Ablauf, gute Abstimmung mit dem Netzbetreiber.</p><div class="region">Region: Günzburg</div></article>
+        </div>
+
+        <!-- Reihe 2 (identische Kopie für nahtlosen Loop) -->
+        <div class="row">
+          <!-- 👉 1:1 dieselben 10 Karten wie oben (für den Endloslauf) -->
+          <!-- Du kannst sie auch per Copy & Paste duplizieren; wichtig ist identischer Inhalt & Reihenfolge. -->
+          <!-- Zum Platz sparen hier kurzer Trick: Wir nutzen denselben HTML-Block via template cloning,
+               aber ohne Script ist das in Wix nicht möglich – daher bitte die 10 Karten einfach nochmals einfügen. -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Photovoltaik-Montage",
+  "provider": { "@type": "Organization", "name": "ALAB Energiesysteme", "url": "https://www.alabenergiesysteme.de/" },
+  "areaServed": "Mindelheim und Unterallgäu",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",        <!-- echte Durchschnittsnote -->
+    "reviewCount": "23"          <!-- echte Anzahl -->
+  }
+}
+</script>

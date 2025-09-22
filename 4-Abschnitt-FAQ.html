@@ -1,0 +1,178 @@
+<!-- === ALAB FAQ – Single-Open, smoother Transition + Dauer-Laser === -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<section id="alab-faq" aria-label="FAQ" style="font-family:'Montserrat',system-ui;">
+  <style>
+    #alab-faq{
+      --ink:#0e2a3b; --muted:#5c6b78; --line:#e7ecf3; --card:#fff;
+      --g:linear-gradient(92deg,#3ddc97,#ffd84d);
+      --ease:cubic-bezier(.22,.61,.36,1);
+      --t-open:.55s;   /* Öffnen weicher/länger */
+      --t-close:.45s;  /* Schließen etwas kürzer */
+      --laser-dur:2.2s;/* Geschwindigkeit des Lasers (kleiner = schneller) */
+    }
+    #alab-faq .wrap{max-width:1100px;margin:36px auto;padding:0 22px}
+    .h1{margin:0 0 6px;text-align:center;color:var(--ink);
+        font:800 clamp(1.6rem,5vw,2.4rem)/1.15 'Montserrat',system-ui}
+    .h2{margin:0 0 18px;text-align:center;font:800 clamp(1.2rem,4vw,2rem)/1.15 'Montserrat',system-ui;
+        background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    details{background:var(--card);border:1px solid var(--line);border-radius:16px;
+            box-shadow:0 10px 24px rgba(16,32,48,.06);padding:0;margin:12px 0;overflow:hidden}
+    summary{list-style:none;cursor:pointer;outline:none;padding:16px 18px 16px 44px;position:relative;
+            color:var(--ink);font:700 1rem/1.2 'Montserrat',system-ui}
+    summary::-webkit-details-marker{display:none}
+
+    /* Plus/Minus-Icon */
+    .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:999px;
+          background:#fff;box-shadow:0 0 0 2px #ffd84d inset,0 3px 10px rgba(0,0,0,.06)}
+    .icon::before,.icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;
+          background:var(--g);transform:translate(-50%,-50%);border-radius:2px}
+    .icon::after{transform:translate(-50%,-50%) rotate(90deg)}
+    details[open] .icon::after{display:none}
+
+    /* Antwort – wir animieren Höhe & Opazität manuell für smooth transitions */
+    .a{margin:0;overflow:hidden;height:0;opacity:.0;
+       transition:height var(--t-close) var(--ease), opacity .35s ease}
+
+    /* Dauer-Laser: nur sichtbar, solange Frage offen ist */
+    .laser{height:4px;margin:0 18px;border-radius:999px;position:relative;overflow:hidden;opacity:0}
+    details[open] .laser{opacity:1}
+    .laser::before{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(90deg,transparent 0%,#3ddc97 33%,#ffd84d 50%,#3ddc97 67%,transparent 100%);
+      transform:translateX(-100%);
+      animation:alab-sweep var(--laser-dur) linear infinite;
+      filter:drop-shadow(0 0 6px #ffd84d);
+    }
+    @keyframes alab-sweep{to{transform:translateX(100%)}}
+
+    /* Text in der Antwort */
+    .a-inner{padding:12px 18px 16px;color:#394b59;font:500 .98rem/1.6 'Montserrat',system-ui;border-top:1px dashed #eef2f7}
+    .a-inner p{margin:.6rem 0 .2rem}
+
+    @media (prefers-reduced-motion:reduce){
+      .laser::before{animation:none}
+      .a{transition:none}
+    }
+  </style>
+
+  <div class="wrap">
+    <h2 class="h1">Sie haben Fragen?</h2>
+    <h3 class="h2">Hier finden Sie Antworten.</h3>
+
+    <!-- Items (keiner initial offen) -->
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Was versteht man unter Photovoltaik?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Photovoltaik wandelt Sonnenlicht in Gleichstrom; der Wechselrichter macht daraus nutzbaren Wechselstrom für Haus, Speicher oder Einspeisung.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Wofür brauche ich einen Stromspeicher?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Der Speicher verschiebt PV-Überschüsse vom Tag in Abend/Nacht. Ergebnis: höherer Eigenverbrauch, weniger Netzbezug; optional Notstrom.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Welche Aufgabe hat der Wechselrichter?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Wandelt DC zu AC, regelt MPP, überwacht die Anlage und stellt die Netznormen ein.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Ist „Photovoltaik“ dasselbe wie „Solar“?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>„Solar“ ist der Oberbegriff. <b>PV</b> macht Strom, <b>Solarthermie</b> liefert Wärme/Warmwasser.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Warum lohnt sich Solarstrom heute wieder?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Höhere Strompreise + effiziente Technik = kürzere Amortisation. Mit Speicher steigt die Unabhängigkeit zusätzlich.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Wann rechnet sich ein Batteriespeicher?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Wenn tagsüber Überschüsse entstehen und abends/nachts Bedarf besteht. Typisch EFH: 5–10&nbsp;kWh – abhängig vom Lastprofil.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Für welche Dächer ist PV geeignet?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Schräg-, Flach- und Hallendächer – entscheidend sind Statik, wenig Verschattung und die passende Unterkonstruktion.</p>
+      </div></div>
+    </details>
+
+    <details>
+      <summary><span class="icon" aria-hidden="true"></span>Kann ich mit PV zu 100&nbsp;% autark werden?</summary>
+      <div class="laser" aria-hidden="true"></div>
+      <div class="a"><div class="a-inner">
+        <p>Sommer sehr hoch, im Jahresmittel realistisch 60–80&nbsp;%. 100&nbsp;% erfordern sehr große Speicher/Backup-Lösungen.</p>
+      </div></div>
+    </details>
+  </div>
+
+  <script>
+    // Single-Open + weiche Höhe-Animation (Wix-kompatibel, kein Framework)
+    (function(){
+      const items = Array.from(document.querySelectorAll('#alab-faq details'));
+      const sums  = items.map(d => d.querySelector('summary'));
+
+      // Smooth open/close helpers
+      function openItem(d){
+        const a = d.querySelector('.a');
+        d.setAttribute('open','');
+        a.style.transitionDuration = getComputedStyle(a).getPropertyValue('--t-open') || '0.55s';
+        a.style.height = '0px'; a.style.opacity = '0';
+        requestAnimationFrame(()=> {
+          a.style.height = a.scrollHeight + 'px';
+          a.style.opacity = '1';
+        });
+        a.addEventListener('transitionend', function te(e){
+          if(e.propertyName==='height'){ a.style.height = 'auto'; a.removeEventListener('transitionend', te); }
+        });
+      }
+      function closeItem(d){
+        const a = d.querySelector('.a');
+        a.style.transitionDuration = getComputedStyle(a).getPropertyValue('--t-close') || '0.45s';
+        // von aktueller Höhe nach 0 animieren
+        a.style.height = (a.offsetHeight || a.scrollHeight) + 'px';
+        requestAnimationFrame(()=> { a.style.height = '0px'; a.style.opacity = '.0'; });
+        a.addEventListener('transitionend', function te(e){
+          if(e.propertyName==='height'){ d.removeAttribute('open'); a.removeEventListener('transitionend', te); }
+        });
+      }
+
+      // Nur eine Frage gleichzeitig offen
+      sums.forEach((s, idx)=>{
+        s.addEventListener('click', (ev)=>{
+          ev.preventDefault();
+          const d = items[idx];
+          if(d.hasAttribute('open')){
+            closeItem(d);
+          }else{
+            items.forEach(o=>{ if(o!==d && o.hasAttribute('open')) closeItem(o); });
+            openItem(d);
+          }
+        });
+      });
+    })();
+  </script>
+</section>

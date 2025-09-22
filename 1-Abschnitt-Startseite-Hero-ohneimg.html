@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="de">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALAB Carousel – Transparent + External Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --txt:#0e1116; --muted:#5a6676; --card:#ffffff; --cardA:.94; --shadow:0 18px 40px rgba(10,15,24,.22); }
+  html,body{height:100%}
+  body{margin:0; background:transparent}
+  .alab-carousel{font-family:Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif; position:relative; background:transparent; max-width:1200px; margin:0 auto; padding:0}
+  .alab-track{ display:flex; gap:28px; padding:8px 8px 18px; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; scroll-behavior:smooth; }
+  .alab-track::-webkit-scrollbar{display:none}
+  .alab-track:active{cursor:grabbing}
+
+  .slide{ position:relative; flex:0 0 clamp(720px, 78vw, 980px); height:540px; border-radius:26px; overflow:hidden; isolation:isolate; background:#0b111a center/cover no-repeat; box-shadow:var(--shadow); }
+  .slide::before{ content:""; position:absolute; inset:0; z-index:1; background:var(--bg,#0b111a) center/cover no-repeat; transform:scale(1.03); filter:saturate(1.05) contrast(1.05);}
+  .slide::after{  content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(120deg, rgba(0,0,0,.35) 10%, rgba(0,0,0,.12) 60%, rgba(0,0,0,.04) 100%);}
+
+  .card{ position:absolute; z-index:3; left:28px; bottom:28px; max-width:min(560px, 78%); background:rgba(255,255,255,var(--cardA)); color:var(--txt); border-radius:18px; padding:22px 22px 18px; box-shadow:0 6px 24px rgba(0,0,0,.18);}
+  .card h3{margin:0 0 6px; font-size:26px; line-height:1.2; font-weight:700}
+  .card h4{margin:0 0 10px; font-size:18px; line-height:1.2; font-weight:600}
+  .card p{margin:0 0 16px; font-size:15px; line-height:1.6; color:var(--muted)}
+  .cta{ display:inline-flex; align-items:center; gap:10px; background:rgba(10,15,24,.08); padding:10px 14px; border-radius:12px; text-decoration:none; color:#0b1020; font-weight:700; transition:transform .2s ease, background .2s ease; }
+  .cta:hover{transform:translateY(-1px); background:rgba(10,15,24,.12)}
+  .cta svg{width:16px; height:16px}
+
+  .laser{position:absolute; inset:auto auto 20px 20px; width:calc(min(560px, 78%) + 24px); height:100%; pointer-events:none; z-index:3}
+  .laser svg{width:100%; height:100%}
+  .laser-line{stroke:url(#lg); stroke-width:3; fill:none; stroke-linejoin:round; stroke-linecap:round; filter:url(#glow); animation:dash var(--spd,8s) linear infinite;}
+  @keyframes dash{to{stroke-dashoffset: calc(-1 * var(--plen,1200));}}
+  .slide:hover .laser-line{animation-duration: calc(var(--spd,8s) * .7)}
+
+  .nav{ position:absolute; top:50%; transform:translateY(-50%); z-index:5; }
+  .nav-left{left:-6px} .nav-right{right:-6px}
+  .nav button{ width:46px; height:46px; border-radius:50%; border:none; background:rgba(255,255,255,.9); box-shadow:0 6px 22px rgba(0,0,0,.2); cursor:pointer; display:grid; place-items:center; transition:transform .15s ease, background .2s ease; }
+  .nav button:hover{transform:translateY(-1px); background:#fff}
+  .nav svg{width:22px; height:22px}
+
+  @media (max-width:800px){ .nav{display:none} .card{left:20px; right:20px; max-width:unset; width:auto} .laser{display:none} }
+  @media (prefers-reduced-motion:reduce){ .laser-line{animation:none} }
+</style>
+
+<style>
+  /* Hide optional SEO paragraph block completely */
+  .alab-seo-copy{ 
+    display:none !important; visibility:hidden !important;
+    height:0 !important; margin:0 !important; padding:0 !important;
+  }
+</style>
+
+
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<style>
+
+/* === ALAB Header styles (scoped, no global background override) === */
+:root{ --ink:#0f2533; --muted:#5b6b78; --line:#e6edf5; --gold:#d4af37; --gold2:#b8860b; }
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#2d3748}
+
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* ========== Header (kompakt) ========== */
+.site-header{
+  position:static; z-index:4000; background:#fff;
+  border-bottom:1px solid #e2e8f0; padding:8px 0
+}
+.header-container{display:flex;justify-content:space-between;align-items:center}
+.logo-container img{max-width:160px;display:block}
+
+/* Hauptnavigation */
+.main-navigation ul{margin:0;padding:0;list-style:none;display:flex;gap:40px}
+.main-navigation > ul > li > a{
+  text-decoration:none;color:#2d3748;font-weight:600;font-size:17px;padding:10px 18px;position:relative;
+  transition:color .25s, text-shadow .25s, border-color .25s;border:none;border-radius:12px;text-shadow:0 1px 0 rgba(0,0,0,.35)
+}
+.main-navigation>ul>li>a:after{
+  content:"";position:absolute;width:0;height:3px;bottom:-1px;left:50%;transform:translateX(-50%);
+  background:#2b6cb0;border-radius:2px;transition:width .25s
+}
+.main-navigation>ul>li>a:hover{color:#2b6cb0;text-shadow:0 2px 8px rgba(0,0,0,.28)}
+.main-navigation>ul>li>a:hover:after{width:100%}
+
+/* CTA rechts im Header */
+.header-actions .cta-header{
+  background:#2b6cb0;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;
+  transition:transform .2s, box-shadow .2s
+}
+.header-actions .cta-header:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(43,108,176,.25)}
+
+/* ========== Mega-Menü (per Hover/Fokus) ========== */
+.has-megamenu{position:relative}
+.mega-menu{
+  display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  background:#fff; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,.12);
+  padding:20px; margin-top:10px; width:max-content; border:1px solid #e2e8f0; gap:15px; z-index:4500;
+  opacity:0; visibility:hidden; transition:opacity .2s ease, transform .2s ease
+}
+.has-megamenu:hover .mega-menu,
+.has-megamenu:focus-within .mega-menu{
+  display:flex; opacity:1; visibility:visible; transform:translate(-50%, 0)
+}
+.menu-item{padding:18px;border-radius:10px;transition:background-color .2s;text-decoration:none;text-align:center;width:200px}
+.menu-item:hover{background:#f7fafc}
+.menu-item lottie-player{margin:0 auto 10px}
+.menu-item strong{font-size:16px;font-weight:600;color:#1a202c;display:block;margin-bottom:4px}
+.menu-item p{font-size:14px;color:#4a5568;margin:0;line-height:1.5}
+.menu-thumb{
+  width:100%;height:110px;border-radius:10px;object-fit:cover;display:block;box-shadow:0 4px 14px rgba(0,0,0,.08);margin:0 auto 10px
+}
+
+@media (max-width: 900px){
+  .mega-menu{left:0;transform:none;width:100%;border-radius:0;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  .has-megamenu:hover .mega-menu, .has-megamenu:focus-within .mega-menu{transform:none}
+}
+
+</style>
+
+</head>
+<body>
+<!-- === Header: Logo + Navigation + CTA === -->
+<header class="site-header">
+  <div class="container header-container">
+    <div class="logo-container">
+      <a id="logoHome"
+         href="https://www.alabenergiesysteme.de/"
+         target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/cac2b9_62e2dd76694e43c3810467fa4e633c6c~mv2.png"
+             alt="ALAB Energiesysteme Logo">
+      </a>
+    </div>
+
+    <nav class="main-navigation" aria-label="Hauptnavigation">
+      <ul>
+        <li class="has-megamenu">
+          <a href="#" aria-expanded="false">Photovoltaik-Systeme</a>
+          <div class="mega-menu" role="menu">
+            <a href="https://www.alabenergiesysteme.de/gewerbliche-l%C3%B6sungen" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_493bb2e306024e85848ba5ab5a484e4a~mv2.jpeg" alt="PV-Gewerbe" />
+              <strong>PV-Gewerbe</strong><p>Effiziente Solaranlagen für Ihr Unternehmen.</p>
+            </a>
+            <a href="https://www.alabenergiesysteme.de/privatehaushalte" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_f3dd33c675904fe68c45c728fa9df2dc~mv2.jpeg" alt="PV-Zuhause" />
+              <strong>PV-Zuhause</strong><p>Ihr Weg zur Energie-Unabhängigkeit.</p>
+            </a>
+            <a href="https://www.alabenergiesysteme.de/freifl%C3%A4chen" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_e895fac57c534346aa59c9bffb9f0513~mv2.jpeg" alt="Freiflächen" />
+              <strong>Freiflächen</strong><p>Großflächige Projekte für maximale Erträge.</p>
+            </a>
+          </div>
+        </li>
+
+        <li class="has-megamenu">
+          <a href="#" aria-expanded="false">Service & Wartung</a>
+          <div class="mega-menu" role="menu">
+            <a href="https://www.alabenergiesysteme.de/montage" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_2a11ddecdc084f738eed4bb2225e907d~mv2.jpeg" alt="Montage" />
+              <strong>Montage</strong><p>Fachgerechte Installation durch Experten.</p>
+            </a>
+            <a href="https://www.alabenergiesysteme.de/services" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_abf62d84161a461b9f4ad63dda96fe79~mv2.jpeg" alt="Servicepakete" />
+              <strong>Servicepakete</strong><p>Rundum-Sorglos-Pakete für jede Anlage.</p>
+            </a>
+            <a href="https://www.alabenergiesysteme.de/wartung" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_e34f302a6aef43e78346330231afc159~mv2.jpeg" alt="Wartung" />
+              <strong>Wartung</strong><p>Sichern Sie die Leistung und Langlebigkeit.</p>
+            </a>
+            <a href="https://www.alabenergiesysteme.de/monitoring" class="menu-item" role="menuitem" target="_blank" rel="noopener">
+              <img class="menu-thumb" src="https://static.wixstatic.com/media/cac2b9_e7e16d55c83c449987545f0e031c055b~mv2.jpeg" alt="Anlagenmonitoring" />
+              <strong>Anlagenmonitoring</strong><p>Performance jederzeit im Blick behalten.</p>
+            </a>
+          </div>
+        </li>
+
+        <li><a href="https://www.alabenergiesysteme.de/kontakt" target="_blank" rel="noopener">Kontakt</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="https://www.alabenergiesysteme.de/angeboteinholen" class="cta-header" target="_blank" rel="noopener">Angebot einholen</a>
+    </div>
+  </div>
+</header>
+
+
+<div class="alab-carousel" id="alabCarousel">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#00b3ff"/>
+        <stop offset="28%" stop-color="#b7ff2b"/>
+        <stop offset="52%" stop-color="#ffee00"/>
+        <stop offset="76%" stop-color="#b7ff2b"/>
+        <stop offset="100%" stop-color="#00b3ff"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2" result="b1"/>
+        <feMerge><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="nav nav-left"><button type="button" aria-label="Zurück" data-dir="-1">
+    <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button></div>
+  <div class="nav nav-right"><button type="button" aria-label="Weiter" data-dir="1">
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button></div>
+
+  <div class="alab-track" id="alabTrack">
+    <!-- 1) Unternehmen (B2B) -->
+      <div class="laser"><svg viewBox="0 0 800 540" preserveAspectRatio="none"><rect class="laser-line" x="6" y="330" width="560" height="180" rx="18" ry="18"/></svg></div>
+      <div class="card">
+        <h3>Photovoltaik‑Energielösungen</h3>
+        <h4>für Unternehmen (B2B)</h4>
+        <p>Maßgeschneiderte Systeme senken Betriebskosten, verbessern die CO₂‑Bilanz und sichern planbare Energiekosten.</p>
+        <a class="cta" href="https://www.alabenergiesysteme.de/gewerbliche-l%C3%B6sungen" target="_blank" rel="noopener noreferrer">Mehr erfahren <svg viewBox="0 0 24 24"><path d="M13.5 5l7 7-7 7M3.5 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </div>
+    </article>
+
+    <!-- 2) Privathaushalte -->
+      <div class="laser"><svg viewBox="0 0 800 540" preserveAspectRatio="none"><rect class="laser-line" x="6" y="330" width="560" height="180" rx="18" ry="18"/></svg></div>
+      <div class="card">
+        <h3>Photovoltaik‑Energielösungen</h3>
+        <h4>für Privathaushalte</h4>
+        <p>Weniger Stromkosten, mehr Unabhängigkeit – auf Wunsch mit Speicher &amp; Wallbox.</p>
+        <a class="cta" href="https://www.alabenergiesysteme.de/privatehaushalte" target="_blank" rel="noopener noreferrer">Mehr erfahren <svg viewBox="0 0 24 24"><path d="M13.5 5l7 7-7 7M3.5 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </div>
+    </article>
+
+    <!-- 3) Freiflächen -->
+      <div class="laser"><svg viewBox="0 0 800 540" preserveAspectRatio="none"><rect class="laser-line" x="6" y="330" width="560" height="180" rx="18" ry="18"/></svg></div>
+      <div class="card">
+        <h3>Photovoltaik‑Freiflächenanlagen</h3>
+        <h4>für Gewerbe &amp; Investoren</h4>
+        <p>Hohe Erträge auf Arealen – rentabel, regelkonform und langlebig umgesetzt.</p>
+        <a class="cta" href="https://www.alabenergiesysteme.de/freifl%C3%A4chen" target="_blank" rel="noopener noreferrer">Mehr erfahren <svg viewBox="0 0 24 24"><path d="M13.5 5l7 7-7 7M3.5 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </div>
+    </article>
+
+  
+      <div class="laser"><svg viewBox="0 0 800 540" preserveAspectRatio="none"><rect class="laser-line" x="6" y="330" width="560" height="180" rx="18" ry="18"/></svg></div>
+      <div class="card">
+        <h3>Modulare Servicepakete</h3>
+        <h4>Wartung, Reinigung &amp; Monitoring</h4>
+        <p>Alles für dauerhaft optimale Anlagenleistung – einzeln buchbar oder im Paket.</p>
+        <a class="cta" href="https://www.alabenergiesysteme.de/services" target="_blank" rel="noopener noreferrer">Mehr erfahren <svg viewBox="0 0 24 24"><path d="M13.5 5l7 7-7 7M3.5 12h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+(() => {
+  const track = document.getElementById('alabTrack');
+  const wrap  = document.getElementById('alabCarousel');
+  const btns  = wrap.querySelectorAll('.nav button');
+
+  // Laser Setup
+  document.querySelectorAll('.slide').forEach(slide=>{
+    const svg  = slide.querySelector('.laser svg');
+    const rect = svg && svg.querySelector('.laser-line');
+    if(!rect) return;
+    const w=560, h=180, rx=18;
+    const straight = 2*(w-2*rx) + 2*(h-2*rx);
+    const arc = 2*Math.PI*rx;
+    const L = straight + arc;
+    const seg = Math.max(140, Math.min(L*0.45, L*0.25));
+    rect.style.strokeDasharray = `${seg} ${L-seg}`;
+    rect.style.setProperty('--plen', L);
+    rect.style.setProperty('--spd', (slide.dataset.speed || 8) + 's');
+  });
+
+  // Ultra-weiches Swipen
+  let isPointerDown=false, startX=0, startLeft=0, lastX=0, lastT=0, velocity=0;
+  const slides = [...track.children];
+
+  const centerTo = (index) => {
+    index = Math.max(0, Math.min(slides.length-1, index));
+    track.scrollTo({ left: slides[index].offsetLeft - 8, behavior: 'smooth' });
+  };
+
+  const nearestIndex = () => {
+    const x = track.scrollLeft;
+    let best=0, bestDist=Infinity;
+    slides.forEach((s,i)=>{ const d=Math.abs(s.offsetLeft - x); if(d<bestDist){ bestDist=d; best=i; } });
+    return best;
+  };
+
+  // Pointer drag
+  track.addEventListener('pointerdown', e=>{ if (e.target.closest('a, button')) return; if (e.target.closest('a, button')) return;
+    isPointerDown=true; startX=e.clientX; lastX=e.clientX; startLeft=track.scrollLeft; lastT=performance.now();
+    track.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  track.addEventListener('pointermove', e=>{
+    if(!isPointerDown) return;
+    const now = performance.now();
+    const dx = e.clientX - lastX;
+    track.scrollLeft -= dx;
+    velocity = (e.clientX - lastX) / (now - lastT + 0.0001);
+    lastX = e.clientX; lastT = now;
+  });
+  const endDrag = ()=>{
+    if(!isPointerDown) return;
+    isPointerDown=false;
+    const idx = nearestIndex();
+    if(Math.abs(velocity) > 0.4) { centerTo(idx + (velocity < 0 ? 1 : -1)); } else { centerTo(idx); }
+  };
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>track.addEventListener(ev, endDrag));
+
+  // Autosnap nach Inaktivität
+  let snapTimer;
+  track.addEventListener('scroll', ()=>{ clearTimeout(snapTimer); snapTimer=setTimeout(()=>centerTo(nearestIndex()), 160); }, {passive:true});
+
+  // Buttons
+  const currentIdx = ()=>nearestIndex();
+  // Create buttons if not present? (in this embed they exist, but keep defensive)
+  if(btns.length){
+    btns[0].addEventListener('click', ()=>centerTo(currentIdx()-1));
+    btns[1].addEventListener('click', ()=>centerTo(currentIdx()+1));
+  }
+
+  // Keyboard
+  wrap.tabIndex=0;
+  wrap.addEventListener('keydown', e=>{ if(e.key==='ArrowRight') centerTo(currentIdx()+1); if(e.key==='ArrowLeft') centerTo(currentIdx()-1); });
+})();
+</script>
+
+<!-- ===== ALAB: Section unter Carousel – Nutzen + CTA (transparent) ===== -->
+<style>
+  :root{
+    --alab-blue: #2b7cff;
+    --alab-green:#19c37d;
+    --alab-yellow:#f5d90a;
+    --card:#ffffff;
+    --ink:#0f1115;
+    --muted:#5b6472;
+    --ring: rgba(0,0,0,0.06);
+  }
+  .alab-below-wrap{ 
+    /* transparenter Seitenhintergrund */
+    background: transparent;
+    font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: var(--ink);
+    padding: clamp(24px, 4vw, 56px) 0 0 0;
+  }
+  .alab-below{
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 clamp(12px, 3vw, 20px);
+  }
+  .alab-head{ text-align:center; margin-bottom: clamp(20px,3vw,32px); }
+  .alab-eyebrow{
+    display:inline-block; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    font-size:12px; background: linear-gradient(90deg,var(--alab-blue),var(--alab-green),var(--alab-yellow));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .alab-title{ font-size: clamp(22px, 3.2vw, 36px); font-weight:800; margin:.35rem 0 .25rem; }
+  .alab-sub{ color: var(--muted); font-size: clamp(14px,1.4vw,16px); }
+
+  /* Grid */
+  .alab-grid{
+    display:grid; gap: clamp(14px,2vw,18px);
+    grid-template-columns: repeat(4, 1fr);
+  }
+  @media (max-width: 1024px){ .alab-grid{ grid-template-columns: repeat(2, 1fr);} }
+  @media (max-width: 620px){ .alab-grid{ grid-template-columns: 1fr; } }
+
+  /* Card mit animiertem Laser-Rand */
+  .alab-card{
+    position:relative; border-radius:20px; background: color-mix(in lab, var(--card) 92%, transparent);
+    box-shadow: 0 8px 24px var(--ring);
+    padding: clamp(16px, 2vw, 22px);
+    overflow:hidden;
+  }
+  .alab-card::before{
+    content:""; position:absolute; inset:-1.5px; border-radius:22px; padding:1.5px;
+    background: conic-gradient(from 0deg,
+      var(--alab-blue), var(--alab-green), var(--alab-yellow), var(--alab-blue));
+    -webkit-mask: 
+      linear-gradient(#000 0 0) content-box, 
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: spin 6s linear infinite;
+    opacity:.75; pointer-events:none;
+  }
+  @keyframes spin{ to{ transform: rotate(1turn);} }
+
+  .alab-icon{ width:34px; height:34px; margin-bottom:10px; }
+  .alab-card h4{ margin:0 0 6px; font-size: clamp(16px, 1.6vw, 18px); }
+  .alab-card p{ margin:0; color:var(--muted); font-size: 14px; line-height:1.45; }
+  .alab-card ul{ margin:10px 0 0 0; padding-left: 20px; color: var(--muted); font-size:14px; }
+  .alab-card li{ margin:.28rem 0; }
+
+  /* CTA-Band */
+  .alab-cta{
+    margin: clamp(18px, 3.2vw, 32px) 0 0; 
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    flex-wrap: wrap; padding:14px 16px; border-radius:18px;
+    background: linear-gradient(90deg, color-mix(in lab, var(--alab-blue) 14%, transparent), transparent 50%);
+    border:1px solid rgba(0,0,0,.06);
+  }
+  .alab-cta .txt{ color:var(--ink); }
+  .alab-cta .txt strong{ font-weight:800; }
+  .alab-cta a{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 16px; border-radius:14px; text-decoration:none; font-weight:700;
+    background: linear-gradient(90deg,var(--alab-blue),var(--alab-green));
+    color:#fff; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .alab-cta a:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(0,0,0,.16); }
+
+  /* Marken-Zeile */
+  .alab-brands{
+    margin: clamp(18px, 2.6vw, 28px) 0 0;
+    display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; 
+    color: var(--muted); font-size:13px;
+  }
+  .alab-chip{
+    border:1px dashed rgba(0,0,0,.12); border-radius:999px; padding:6px 10px; 
+    backdrop-filter: blur(2px);
+  }
+</style>
+
+<section class="alab-below-wrap" aria-label="ALAB Zusatzbereich: Nutzen und Beratung">
+  <div class="alab-below">
+    <header class="alab-head">
+      <span class="alab-eyebrow">Mehrwert & Planungssicherheit</span>
+      <h3 class="alab-title">Warum ALAB Energiesysteme?</h3>
+      <p class="alab-sub">Planung, Wirtschaftlichkeit, sichere Umsetzung und langfristige Betreuung – alles aus einer Hand.</p>
+    </header>
+
+    <div class="alab-grid" role="list">
+      <article class="alab-card" role="listitem">
+        <!-- Icon: Kalkulation -->
+        <svg class="alab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h10M4 17h7" stroke="currentColor" stroke-width="2" />
+          <circle cx="18" cy="17" r="3.2" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <h4>Wirtschaftlichkeit zuerst</h4>
+        <p>Transparente Erträge & Amortisation als Entscheidungsgrundlage.</p>
+        <ul>
+          <li>Vollständige Lebensdauerkalkulation</li>
+          <li>Realistische Last-/Ertragsannahmen</li>
+          <li>Förder- & Steuer-Hinweise (ohne Gewähr)</li>
+        </ul>
+      </article>
+
+      <article class="alab-card" role="listitem">
+        <!-- Icon: 3D/Technik -->
+        <svg class="alab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 7l9-4 9 4-9 4-9-4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M3 12l9 4 9-4" stroke="currentColor" stroke-width="2"/>
+          <path d="M3 17l9 4 9-4" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h4>Technische Planung</h4>
+        <p>3D-Dachlayout, String-Plan & Netzanschluss sauber abgestimmt.</p>
+        <ul>
+          <li>Belegungsplan & Verschattungsanalyse</li>
+          <li>Komponenten passend zur Anwendung</li>
+          <li>Dokumentation für Netzbetreiber</li>
+        </ul>
+      </article>
+
+      <article class="alab-card" role="listitem">
+        <!-- Icon: Montage/Sicherheit -->
+        <svg class="alab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2l4 4-4 4-4-4 4-4Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M5 14h14v6H5z" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 14v6M16 14v6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h4>Montage & Sicherheit</h4>
+        <p>Saubere Installation nach anerkannten Regeln der Technik.</p>
+        <ul>
+          <li>Dachsysteme passend (z. B. K2, Schweizer)</li>
+          <li>DC-/AC-Schutz & NA-Schutz berücksichtigt</li>
+          <li>Mess- & Prüfprotokolle</li>
+        </ul>
+      </article>
+
+      <article class="alab-card" role="listitem">
+        <!-- Icon: Service/Monitoring -->
+        <svg class="alab-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12h4l2 3 3-6 2 4h7" stroke="currentColor" stroke-width="2"/>
+          <circle cx="6" cy="6" r="2" stroke="currentColor" stroke-width="2"/>
+          <circle cx="18" cy="18" r="2" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h4>Service & Monitoring</h4>
+        <p>Im Betrieb behalten wir Erträge & Verfügbarkeit im Blick.</p>
+        <ul>
+          <li>Wartung und Reinigung planbar</li>
+          <li>Monitoring & Störungs-Alarm</li>
+          <li>Erweiterungen & Speicher nachrüstbar</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="alab-cta" role="region" aria-label="Beratung & Angebot">
+      <div class="txt">Interesse geweckt? <strong>Erste Einschätzung & Beratung</strong> – unverbindlich.</div>
+      <a href="https://www.alabenergiesysteme.de/angebot-einholen" target="_blank" rel="noopener" aria-label="Angebot einholen, öffnet in neuem Tab">
+        Angebot einholen
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="alab-brands" aria-label="Komponenten (Auswahl)">
+      <span>Wir verbauen u. a.:</span>
+      <span class="alab-chip">Trina</span>
+      <span class="alab-chip">JA Solar</span>
+      <span class="alab-chip">Huawei</span>
+      <span class="alab-chip">Sungrow</span>
+      <span class="alab-chip">SMA</span>
+      <span class="alab-chip">BYD</span>
+      <span class="alab-chip">K2 Systems</span>
+    </div>
+  </div>
+</section>
+<!-- ===== /ALAB: Section unter Carousel ===== -->
+
+
+
+
+<!-- Header ARIA + link retargeting -->
+<script>
+  // ARIA feedback for hover/focus
+  (function(){
+    const triggers = document.querySelectorAll('.has-megamenu > a');
+    triggers.forEach(a=>{
+      const li = a.parentElement;
+      a.addEventListener('mouseenter', ()=> a.setAttribute('aria-expanded','true'));
+      a.addEventListener('mouseleave', ()=> a.setAttribute('aria-expanded','false'));
+      li.addEventListener('focusin', ()=> a.setAttribute('aria-expanded','true'));
+      li.addEventListener('focusout', ()=> a.setAttribute('aria-expanded','false'));
+    });
+  })();
+
+  // Link targeting for iframe usecases: internal links same tab/_top, external in new tab
+  (function(){
+    const INTERNAL_DOMAINS = ['alabenergiesysteme.de'];
+    const isInternal = (urlStr) => {
+      try{
+        const u = new URL(urlStr, location.href);
+        if (u.protocol === 'mailto:' || u.protocol === 'tel:') return false;
+        const host = u.hostname;
+        return host === location.hostname || INTERNAL_DOMAINS.some(d => host === d || host.endsWith('.'+d));
+      }catch{ return false; }
+    };
+
+    function retarget(a){
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || a.hasAttribute('download')) return;
+      if (isInternal(href)){
+        a.setAttribute('target','_top');
+        a.removeAttribute('rel');
+      }else{
+        if (!a.hasAttribute('target')) a.setAttribute('target','_blank');
+        if (!a.hasAttribute('rel'))    a.setAttribute('rel','noopener');
+      }
+    }
+
+    document.querySelectorAll('a[href]').forEach(retarget);
+    new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(node=>{
+      if (node.nodeType!==1) return;
+      if (node.matches?.('a[href]')) retarget(node);
+      node.querySelectorAll?.('a[href]').forEach(retarget);
+    }))).observe(document.documentElement,{childList:true,subtree:true});
+
+    document.addEventListener('click', e=>{
+      const a = e.target.closest?.('a[href]');
+      if(!a) return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+      if (isInternal(href)) a.target = '_top';
+    }, true);
+  })();
+</script>
+
+</body>
+</html>

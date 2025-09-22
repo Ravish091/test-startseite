@@ -1,0 +1,321 @@
+<!-- ===== ALAB Footer (MOBILE) + Kontakt-Lightbox ===== -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ft-txt:#0f1115; --ft-muted:#616771; --ft-line:#e7ebf0; --ft-card:#ffffff;
+    --ft-accent:#8FB78F; --ft-accent-ghost:rgba(143,183,143,.12);
+  }
+  .ft-alab{font-family:Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:transparent;color:var(--ft-txt)}
+  /* Mobile-first Layout */
+  .ft-wrap{max-width:760px;margin:0 auto;padding:28px 16px;display:grid;grid-template-columns:1fr;gap:20px}
+  @media (min-width:480px){.ft-wrap{grid-template-columns:1fr 1fr}}
+  @media (min-width:680px){.ft-wrap{grid-template-columns:1.2fr repeat(2,.9fr)}}
+
+  .ft-title{font-weight:700;font-size:1.05rem;margin:0 0 12px}
+  .ft-col ul{list-style:none;margin:0;padding:0}
+  .ft-col li{margin:10px 0}
+  .ft-col a{color:var(--ft-txt);text-decoration:none}
+  .ft-col a:hover{text-decoration:underline}
+
+  .ft-contact-card{background:var(--ft-card);border:1px solid var(--ft-line);border-radius:14px;padding:16px}
+  .ft-contact-sub{color:var(--ft-muted);margin:4px 0 12px;font-size:.95rem}
+  .ft-row{display:flex;gap:10px}
+  .ft-input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--ft-line);background:#f7f9fb;color:var(--ft-txt);font-size:1rem}
+  .ft-btn{border:none;background:var(--ft-accent);color:#0b1a0f;font-weight:700;border-radius:10px;padding:12px 16px;cursor:pointer;min-width:120px}
+  .ft-policy{display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:var(--ft-muted);font-size:.92rem}
+  .ft-hr{height:1px;background:var(--ft-line);margin:20px 0}
+  .ft-brand{font-weight:700;letter-spacing:.2px}
+  .ft-copy{color:var(--ft-muted);font-size:.9rem}
+  .ft-bottom{display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--ft-line)}
+  @media (min-width:560px){.ft-bottom{flex-direction:row;justify-content:space-between;align-items:center}}
+  /* ========== Mobile-Optimierung Schnellkontakt (<= 480px) ========== */
+@media (max-width: 480px){
+  #ftRoot .ft-wrap{padding-left:12px;padding-right:12px}
+  #ftRoot .ft-title{font-size:1rem;margin-bottom:8px}
+  #ftRoot .ft-contact-card{padding:12px;border-radius:12px}
+  #ftRoot .ft-contact-sub{font-size:.9rem;margin:4px 0 10px}
+
+  #ftRoot .ft-row{display:grid;grid-template-columns:1fr;gap:8px}
+
+  #ftRoot .ft-input{min-width:0;width:100%;padding:10px 12px;font-size:.95rem}
+  #ftRoot .ft-btn{width:100%;min-width:0;padding:12px;font-size:1rem}
+
+  #ftRoot .ft-policy{font-size:.85rem;line-height:1.35}
+  #ftRoot .ft-policy a{word-break:break-word}
+}
+@media (max-width: 360px){
+  #ftRoot .ft-contact-card{padding:10px}
+  #ftRoot .ft-input{padding:9px 11px}
+  #ftRoot .ft-btn{padding:11px}
+}
+#ftRoot{overflow-x:hidden}
+
+  /* Lightbox */
+  .ft-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:9999}
+  .ft-modal-bg.active{display:grid}
+  .ft-modal{width:min(680px,92vw);background:#fff;color:#0f1115;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+  .ft-modal-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e7ebf0}
+  .ft-modal-title{font-weight:700}
+  .ft-modal-close{border:none;background:transparent;font-size:22px;cursor:pointer;line-height:1}
+  .ft-modal-bd{padding:16px}
+  .ft-grid2{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:520px){.ft-grid2{grid-template-columns:1fr 1fr}}
+  .ft-f-input,.ft-f-text{width:100%;padding:12px 14px;border:1px solid #e5e8ec;border-radius:12px;background:#f7f9fb;font-size:1rem}
+  .ft-f-text{min-height:110px;resize:vertical}
+  .ft-send{margin-top:12px;border:none;background:var(--ft-accent);color:#0b1a0f;font-weight:700;border-radius:12px;padding:13px 18px;cursor:pointer;width:100%}
+
+  .ft-ok{display:none;text-align:center;padding:28px 12px}
+  .ft-ok .check{width:72px;height:72px;border-radius:50%;background:var(--ft-accent-ghost);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .ft-ok svg{width:38px;height:38px}
+
+  body.ft-no-scroll{overflow:hidden}
+  /* Mehr Abstand zwischen den beiden Footer-Zeilen */
+#ftRoot .ft-bottom{
+  gap:14px;                 /* vorher 8px */
+  padding-top:16px;         /* etwas mehr Vertikalraum */
+}
+
+#ftRoot .ft-copy{
+  line-height:1.45;         /* bessere Lesbarkeit */
+}
+
+/* Ab 560px: nebeneinander, aber mit Luft – und falls sie umbrechen, ordentliches Wrap */
+@media (min-width:560px){
+  #ftRoot .ft-bottom{
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+}
+</style>
+
+<footer class="ft-alab" id="ftRoot">
+  <div class="ft-wrap">
+    <!-- Spalte 1: Schnellkontakt -->
+    <div class="ft-col">
+      <h3 class="ft-title">Schnellkontakt (Rückruf in 24 h)</h3>
+      <div class="ft-contact-card">
+        <p class="ft-contact-sub">Kurze Nachricht schicken – wir melden uns zeitnah telefonisch oder per E-Mail.</p>
+        <form id="ftQuickForm">
+          <div class="ft-row" style="margin-bottom:10px">
+            <input class="ft-input" type="text" name="name"  placeholder="Ihr Name *" required>
+            <input class="ft-input" type="tel"  name="tel"   placeholder="Telefon *"  required>
+          </div>
+          <div class="ft-row">
+            <input class="ft-input" type="email" name="email" placeholder="E-Mail (optional)">
+            <button class="ft-btn" type="submit">Absenden</button>
+          </div>
+          <label class="ft-policy">
+            <input type="checkbox" required>
+            <!-- intern -> neuer Tab -->
+            <span>Ich akzeptiere die <a href="https://www.alabenergiesysteme.de/datenschutz" target="_blank" rel="noopener">Datenschutz­bestimmungen</a>.</span>
+          </label>
+        </form>
+      </div>
+      <div class="ft-hr"></div>
+      <div class="ft-brand">ALAB Energiesysteme</div>
+      <div class="ft-copy">©️ <span id="ftYear"></span> Alle Rechte vorbehalten</div>
+    </div>
+
+    <!-- Spalte 2: Navigation -->
+    <nav class="ft-col">
+      <h3 class="ft-title">Navigation</h3>
+      <ul>
+        <!-- intern -> neuer Tab -->
+        <li><a href="https://www.alabenergiesysteme.de/privatehaushalte" target="_blank" rel="noopener">Photovoltaik für Privathaushalte</a></li>
+        <li><a href="https://www.alabenergiesysteme.de/freiflächen" target="_blank" rel="noopener">Freiflächenanlagen</a></li>
+        <li><a href="https://www.alabenergiesysteme.de/services" target="_blank" rel="noopener">Servicepakete</a></li>
+        <!-- Kontakt bleibt Lightbox (kein target) -->
+        <li><a href="https://www.alabenergiesysteme.de/kontakt" id="ftOpenContact">Kontakt</a></li>
+        <!-- intern -> neuer Tab -->
+        <li><a href="https://www.alabenergiesysteme.de/impressum" target="_blank" rel="noopener">Impressum</a></li>
+        <li><a href="https://www.alabenergiesysteme.de/datenschutz" target="_blank" rel="noopener">Datenschutz</a></li>
+      </ul>
+    </nav>
+
+    <!-- Spalte 3: Services -->
+    <div class="ft-col">
+      <h3 class="ft-title">Services</h3>
+      <ul>
+        <!-- intern -> neuer Tab -->
+        <li><a href="https://www.alabenergiesysteme.de/montage" target="_blank" rel="noopener">Montage</a></li>
+        <li><a href="https://www.alabenergiesysteme.de/wartung" target="_blank" rel="noopener">Wartung</a></li>
+        <li><a href="https://www.alabenergiesysteme.de/monitoring" target="_blank" rel="noopener">Anlagenmonitoring</a></li>
+      </ul>
+    </div>
+
+  <div class="ft-bottom">
+    <div class="ft-copy">Kastanienweg 6 · 87719 Mindelheim · Tel. <a href="tel:+4982617597176" style="color:inherit;text-decoration:none">08261&nbsp;7597176</a></div>
+    <div class="ft-copy">E-Mail: <a href="mailto:info@alab-energiesysteme.de" style="color:inherit;text-decoration:none">info@alab-energiesysteme.de</a></div>
+  </div>
+</footer>
+
+<!-- ===== Kontakt-Lightbox (Footer) ===== -->
+<div class="ft-modal-bg" id="ftContactModal" aria-hidden="true">
+  <div class="ft-modal" role="dialog" aria-modal="true" aria-labelledby="ftMTitle">
+    <div class="ft-modal-hd">
+      <div class="ft-modal-title" id="ftMTitle">Kontakt aufnehmen</div>
+      <button class="ft-modal-close" id="ftCloseModal" aria-label="Schließen">×</button>
+    </div>
+    <div class="ft-modal-bd">
+      <form id="ftContactForm">
+        <div class="ft-grid2">
+          <input class="ft-f-input" name="vorname" placeholder="Vorname *" required>
+          <input class="ft-f-input" name="nachname" placeholder="Nachname *" required>
+          <input class="ft-f-input" name="firma"    placeholder="Firma (optional)">
+          <input class="ft-f-input" name="tel"      placeholder="Telefon *" required>
+          <input class="ft-f-input" name="email"    placeholder="E-Mail *" type="email" required>
+          <input class="ft-f-input" name="ort"      placeholder="Ort / PLZ">
+        </div>
+        <textarea class="ft-f-text" name="nachricht" placeholder="Ihre Nachricht"></textarea>
+        <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;color:#555">
+          <input type="checkbox" required>
+          <!-- intern -> neuer Tab -->
+          <span>Ich akzeptiere die <a href="https://www.alabenergiesysteme.de/datenschutz" target="_blank" rel="noopener">Datenschutz­bestimmungen</a>.</span>
+        </label>
+        <button class="ft-send" type="submit">Abschicken</button>
+      </form>
+
+      <div class="ft-ok" id="ftOkState">
+        <div class="check">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#8FB78F" stroke-width="2"/><path d="M7 12.5l3 3 6-7" stroke="#8FB78F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="margin:6px 0 4px">Danke! Ihre Anfrage ist eingegangen.</h3>
+        <p style="color:#555">Wir melden uns zeitnah bei Ihnen.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === Einstellungen ===
+  const FT_MAKE_URL = "https://hook.eu2.make.com/yloo9gmjoxtsua7r2g5z6af9lqs0ei3y";
+  document.getElementById('ftYear').textContent = new Date().getFullYear();
+
+  // === Lightbox öffnen/schließen ===
+  const ftModal = document.getElementById('ftContactModal');
+  const ftOpen  = document.getElementById('ftOpenContact');
+  const ftClose = document.getElementById('ftCloseModal');
+  const ftForm  = document.getElementById('ftContactForm');
+  const ftOk    = document.getElementById('ftOkState');
+
+  function ftOpenModal(e){
+    if(e){ e.preventDefault(); }
+    ftModal.classList.add('active');
+    ftModal.setAttribute('aria-hidden','false');
+    document.body.classList.add('ft-no-scroll');
+  }
+  function ftCloseModal(){
+    ftModal.classList.remove('active');
+    ftModal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('ft-no-scroll');
+    ftForm.style.display='block';
+    ftOk.style.display='none';
+    ftForm.reset();
+  }
+
+  ftOpen?.addEventListener('click', ftOpenModal);
+  ftClose?.addEventListener('click', ftCloseModal);
+  ftModal.addEventListener('click', e => { if(e.target === ftModal) ftCloseModal(); });
+
+ // === Schnellkontakt → Make (mit Button-Status "✓ Gesendet!") ===
+const ftQuickForm = document.getElementById('ftQuickForm');
+const ftQuickBtn  = ftQuickForm.querySelector('.ft-btn');
+
+ftQuickForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+
+  const originalText = ftQuickBtn.textContent;
+  ftQuickBtn.disabled = true;
+  ftQuickBtn.setAttribute('aria-busy','true');
+  ftQuickBtn.textContent = 'Wird gesendet…';
+
+  const fd = new FormData(ftQuickForm);
+  fd.append('source','footer_quick_mobile');
+
+  try{
+    await fetch(FT_MAKE_URL,{method:'POST',body:fd});
+    ftQuickForm.reset();
+
+    ftQuickBtn.textContent = '✓ Gesendet!';
+    // optional: ftQuickBtn.classList.add('is-sent');
+
+    setTimeout(()=>{
+      ftQuickBtn.removeAttribute('aria-busy');
+      ftQuickBtn.disabled = false;
+      ftQuickBtn.textContent = originalText;
+      // optional: ftQuickBtn.classList.remove('is-sent');
+    }, 3000);
+  }catch(_){
+    ftQuickBtn.textContent = 'Fehler – erneut?';
+    setTimeout(()=>{
+      ftQuickBtn.removeAttribute('aria-busy');
+      ftQuickBtn.disabled = false;
+      ftQuickBtn.textContent = originalText;
+    }, 2500);
+  }
+});
+
+  // === Lightbox-Form → Make + Danke-State ===
+  ftForm.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const fd = new FormData(ftForm);
+    fd.append('source','footer_modal_mobile');
+    try{ await fetch(FT_MAKE_URL,{method:'POST',body:fd}); }catch(_){}
+    ftForm.style.display='none';
+    ftOk.style.display='block';
+    setTimeout(()=>{ ftCloseModal(); }, 3200);
+  });
+</script>
+    <script>
+(function(){
+  // Passe deine Domain(s) hier an, falls nötig
+  const INTERNAL_DOMAINS = ['alabenergiesysteme.de'];
+
+  const isInternal = (urlStr) => {
+    try{
+      const u = new URL(urlStr, location.href);
+      if (u.protocol === 'mailto:' || u.protocol === 'tel:') return false;
+      const host = u.hostname;
+      return host === location.hostname || INTERNAL_DOMAINS.some(d => host === d || host.endsWith('.'+d));
+    }catch{ return false; }
+  };
+
+  function retarget(a){
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || a.hasAttribute('download')) return;
+    if (isInternal(href)){
+      a.setAttribute('target','_top');   // interner Link: im selben Tab, aus dem iFrame raus
+      a.removeAttribute('rel');
+    }else{
+      if (!a.hasAttribute('target')) a.setAttribute('target','_blank'); // extern: neuer Tab
+      if (!a.hasAttribute('rel'))    a.setAttribute('rel','noopener');
+    }
+  }
+
+  // Bestehende Links
+  document.querySelectorAll('a[href]').forEach(retarget);
+
+  // Zukünftige Links (SPA / dynamisch)
+  new MutationObserver(muts=>{
+    muts.forEach(m=>{
+      m.addedNodes.forEach(node=>{
+        if (node.nodeType!==1) return;
+        if (node.matches?.('a[href]')) retarget(node);
+        node.querySelectorAll?.('a[href]').forEach(retarget);
+      });
+    });
+  }).observe(document.documentElement,{childList:true,subtree:true});
+
+  // Sicherheits-Fallback bei Klick (stellt _top vor Navigation sicher)
+  document.addEventListener('click', e=>{
+    const a = e.target.closest?.('a[href]');
+    if(!a) return;
+    const href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    if (isInternal(href)) a.target = '_top';
+  }, true);
+})();
+</script>

@@ -1,0 +1,218 @@
+<!-- === ALAB Hero – 2 gleich breite Spalten + interaktives Bild-Overlay (angepasst) === -->
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://static.wixstatic.com/media/cac2b9_dc5ea3e6be6e4ed49996f1a861d14d35~mv2.jpeg">
+
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#0e2a3b; --muted:#5c6b78;
+    --a:#3ddc97; --b:#ffd84d; --shadow:0 18px 40px rgba(12,22,32,.12);
+    --radius:22px;
+  }
+
+  .alab-hero{position:relative; isolation:isolate; padding:clamp(28px,3vw,48px) 0; background:transparent;}
+  .alab-hero .wrap{
+    display:grid; gap:clamp(18px,2.5vw,28px);
+    grid-template-columns:1fr 1fr; align-items:stretch;
+    max-width:1200px; margin:0 auto; padding:0 clamp(16px,3vw,24px);
+  }
+
+  .glass-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+  .glass-card::before,.glass-card::after{
+    content:""; position:absolute; left:0; right:0; height:6px; z-index:2;
+    background:linear-gradient(92deg,var(--a),var(--b)); transform:skewX(-8deg); opacity:.92;
+  }
+  .glass-card::before{ top:-3px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.12)); }
+  .glass-card::after{ bottom:-3px; filter:drop-shadow(0 -3px 6px rgba(0,0,0,.10)); }
+
+  /* Linke Karte: Bild + interaktives Overlay */
+  .hero-media{ padding:14px; display:flex; flex-direction:column; }
+  .hero-media .frame{ position:relative; border-radius:calc(var(--radius) - 6px); overflow:hidden; flex:1 1 auto; }
+  .hero-media img{ display:block; width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; }
+
+  /* Overlay-Leiste */
+  .overlay{
+    position:absolute; left:14px; right:14px; bottom:14px; display:flex; flex-direction:column; gap:10px;
+    pointer-events:none;
+  }
+  .overlay .tabs{ display:flex; gap:8px; flex-wrap:wrap; pointer-events:auto; }
+  .tab-btn{
+    display:inline-flex; align-items:center; gap:.5rem; padding:.6rem .85rem; border-radius:14px;
+    background:rgba(255,255,255,.92); border:1px solid #e7ecf3; font:700 .92rem 'Montserrat',system-ui; color:#102734;
+    text-decoration:none; box-shadow:0 8px 18px rgba(16,32,48,.14); backdrop-filter:saturate(1.1) blur(2px);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .tab-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 24px rgba(16,32,48,.18); }
+  .tab-btn.active{ box-shadow:0 0 0 3px rgba(61,220,151,.35), 0 10px 22px rgba(16,32,48,.2); }
+
+  .tab-panel{
+    pointer-events:auto; display:none; padding:.9rem 1rem; border-radius:16px;
+    background:rgba(8,18,28,.72); color:#eaf3f8; border:1px solid rgba(231,236,243,.25);
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  .tab-panel.show{ display:block; }
+  .tab-panel h3{ margin:.1rem 0 .35rem; font:800 1rem/1.25 'Montserrat',system-ui; }
+  .tab-panel p{ margin:0 0 .7rem; font:500 .95rem/1.45 system-ui; color:#cfe0ea; }
+  .panel-cta{
+    display:inline-flex; align-items:center; gap:.5rem; padding:.55rem .8rem; border-radius:12px;
+    background:linear-gradient(92deg,var(--a),var(--b)); color:#0b1821; text-decoration:none; font:700 .92rem 'Montserrat',system-ui;
+  }
+
+  /* Rechte Karte: Content */
+  .hero-content{ padding:clamp(18px,3vw,28px) clamp(18px,3vw,32px); color:var(--ink); display:flex; flex-direction:column; }
+  .hero-overline{ font:600 .78rem/1.1 'Montserrat',system-ui; letter-spacing:.08em; text-transform:uppercase; color:#5c6b78; margin-bottom:.6rem; }
+  .hero-title{ font:800 clamp(1.6rem,3.6vw,2.6rem)/1.15 'Montserrat',system-ui; margin:0 0 .8rem; color:#0e2a3b; }
+  .hero-text{ font:400 clamp(1rem,1.2vw,1.075rem)/1.6 system-ui,-apple-system,Segoe UI,Roboto; color:#5b6a77; margin:0 0 1.1rem; }
+
+  .feature-chips{ display:flex; flex-wrap:wrap; gap:.55rem .6rem; margin:.6rem 0 1.1rem; }
+  .chip{ display:inline-flex; align-items:center; gap:.45rem; padding:.55rem .7rem; border-radius:12px; background:#f7f9fc; border:1px solid #e7ecf3; font:600 .9rem/1.2 'Montserrat',system-ui; color:#21313f; }
+  .chip svg{ width:16px; height:16px; }
+
+  .cta-row{ display:flex; flex-wrap:wrap; gap:.6rem; margin:.2rem 0 1.0rem; }
+  .hero-cta{
+    display:inline-flex; align-items:center; gap:.55rem; background:linear-gradient(92deg,var(--a),var(--b));
+    color:#0b1821; font:700 1rem/1 'Montserrat',system-ui; padding:.95rem 1.15rem; border-radius:14px; text-decoration:none;
+    box-shadow:0 10px 24px rgba(20,30,40,.15); transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .hero-cta:hover{ transform:translateY(-1px); box-shadow:0 14px 30px rgba(20,30,40,.18); filter:saturate(1.05); }
+  .cta-ghost{ background:#ffffff; border:1px solid #e5edf5; color:#21313f; }
+
+  /* dezenter Lauf-Laser oben */
+  @keyframes scan { 0%{transform:translateX(-100%);} 100%{transform:translateX(100%);} }
+  .glass-card .laser{
+    position:absolute; left:-30%; right:-30%; top:0; height:2px;
+    background:linear-gradient(90deg,transparent,rgba(61,220,151,.9),transparent);
+    filter:blur(.6px); animation:scan 2.8s linear infinite; opacity:.45;
+  }
+</style>
+
+<section id="hero-alab" class="alab-hero" role="region" aria-labelledby="hero-title" itemscope itemtype="https://schema.org/WebPage">
+  <div class="wrap">
+
+    <!-- Linke Spalte: Bild mit interaktivem Overlay -->
+    <figure class="glass-card hero-media" itemprop="primaryImageOfPage" itemscope itemtype="https://schema.org/ImageObject" aria-label="ALAB Energiesysteme – Flachdach-PV in Mindelheim bei Sonnenuntergang">
+      <div class="laser" aria-hidden="true"></div>
+      <div class="frame">
+        <img
+          src="https://static.wixstatic.com/media/cac2b9_dc5ea3e6be6e4ed49996f1a861d14d35~mv2.jpeg"
+          width="1600" height="1200"
+          loading="eager" fetchpriority="high"
+          alt="Flachdach-Photovoltaikanlage in der Dämmerung – ALAB Energiesysteme, Mindelheim">
+        <meta itemprop="url" content="https://static.wixstatic.com/media/cac2b9_dc5ea3e6be6e4ed49996f1a861d14d35~mv2.jpeg">
+        <meta itemprop="width" content="1600"><meta itemprop="height" content="1200">
+
+        <!-- Interaktive Tabs -->
+        <div class="overlay" aria-live="polite">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-panel="#p-montage" data-gtm-event="overlay_tab" data-gtm-label="montage">Montage</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-panel="#p-wartung" data-gtm-event="overlay_tab" data-gtm-label="wartung">Wartung</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-panel="#p-monitoring" data-gtm-event="overlay_tab" data-gtm-label="monitoring">Monitoring</button>
+          </div>
+
+          <div id="p-montage" class="tab-panel show" role="tabpanel">
+            <h3>Saubere DC/AC-Montage</h3>
+            <p>Industriestandard bei Kabelführung, PA/Blitzschutz und dokumentierter Prüfung – bereit für den Netzanschluss.</p>
+            <a class="panel-cta" href="https://www.alabenergiesysteme.de/montage" target="_blank" rel="noopener">Mehr zur Montage</a>
+          </div>
+
+          <div id="p-wartung" class="tab-panel" role="tabpanel">
+            <h3>Planbare Wartung</h3>
+            <p>Wartungspläne, String-Checks und vorbeugende Instandhaltung – Ertrag sichern, Ausfälle vermeiden.</p>
+            <a class="panel-cta" href="https://www.alabenergiesysteme.de/services" target="_blank" rel="noopener">Wartung anfragen</a>
+          </div>
+
+          <div id="p-monitoring" class="tab-panel" role="tabpanel">
+            <h3>Monitoring & Analyse</h3>
+            <p>Überwachung mit Soll/Ist-Vergleich, Alarmierung und Fehleranalyse – transparent und nachvollziehbar.</p>
+            <a class="panel-cta" href="https://www.alabenergiesysteme.de/monitoring" target="_blank" rel="noopener">Monitoring ansehen</a>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- Rechte Spalte: Content -->
+    <div class="glass-card hero-content" itemprop="mainEntity" itemscope itemtype="https://schema.org/Article">
+      <div class="laser" aria-hidden="true"></div>
+      <div class="hero-overline">Mehrwert &amp; Planungssicherheit</div>
+      <h1 id="hero-title" class="hero-title" itemprop="headline">Photovoltaik mit Weitblick: Wissen, das überzeugt</h1>
+
+      <p class="hero-text" itemprop="articleBody">
+        ALAB Energiesysteme ist das Ingenieurbüro für maßgeschneiderte Photovoltaik-Lösungen bei komplexen Großprojekten und effizienten Privathaushalten.
+        Von Machbarkeitsanalyse und technischer Auslegung bis zur termingerechten Umsetzung – wir liefern sauber dokumentierte, normkonforme Ergebnisse.
+      </p>
+
+      <!-- USP-Chips -->
+      <div class="feature-chips">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#1a7f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Wirtschaftlichkeits&shy;analyse</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="#1a7f5a" stroke-width="2"/><path d="M3 9h18M9 3v18" stroke="#1a7f5a" stroke-width="2"/></svg>3D-Layout &amp; Verschattung</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16" stroke="#1a7f5a" stroke-width="2"/><path d="M12 5l3 3-3 3M12 19l-3-3 3-3" stroke="#1a7f5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>NA-Schutz &amp; Netzanschluss</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none"><path d="M7 20h10M12 3v14" stroke="#1a7f5a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.6" fill="#1a7f5a"/></svg>Mess- &amp; Prüfprotokolle</span>
+      </div>
+
+      <!-- CTAs (extern, neuer Tab) -->
+      <div class="cta-row">
+        <a class="hero-cta" href="https://www.alabenergiesysteme.de/angebot-einholen" target="_blank" rel="noopener" data-gtm-event="cta_click" data-gtm-location="hero" data-gtm-label="angebot_einholen">
+          Angebot einholen
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 12h12M13 5l7 7-7 7" fill="none" stroke="#0b1821" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="hero-cta cta-ghost" href="https://www.alabenergiesysteme.de/kontakt" target="_blank" rel="noopener" data-gtm-event="cta_click" data-gtm-location="hero" data-gtm-label="erste_einschaetzung">Kostenlose Ersteinschätzung</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON-LD minimal -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"Organization",
+        "@id":"https://www.alabenergiesysteme.de/#org",
+        "name":"ALAB Energiesysteme",
+        "url":"https://www.alabenergiesysteme.de/",
+        "logo":"https://www.alabenergiesysteme.de/assets/alab-logo-512.png",
+        "description":"ALAB Energiesysteme – Ingenieurbüro für Photovoltaiklösungen in Mindelheim.",
+        "address":{"@type":"PostalAddress","addressLocality":"Mindelheim","addressCountry":"DE"}
+      },
+      {
+        "@type":"WebPage",
+        "@id":"https://www.alabenergiesysteme.de/#webpage",
+        "url":"https://www.alabenergiesysteme.de/",
+        "name":"Photovoltaik mit Weitblick – ALAB Energiesysteme",
+        "isPartOf":{"@id":"https://www.alabenergiesysteme.de/#org"},
+        "inLanguage":"de-DE"
+      }
+    ]
+  }
+  </script>
+
+  <!-- GTM/GA4 Events (CTAs + Tabs + Panel-CTAs) -->
+  <script>
+    (function(){
+      function pushEvent(ev,label,loc){
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({event:ev,event_category:"engagement",event_label:label,form_location:loc || "hero"});
+      }
+
+      // CTA-Tracking (Hero-Buttons + Panel-CTAs)
+      document.querySelectorAll('#hero-alab a.hero-cta, #hero-alab a.panel-cta').forEach(a=>{
+        a.addEventListener('click',()=>pushEvent('cta_click', (a.textContent||'').trim().toLowerCase().replace(/\s+/g,'_')));
+      });
+
+      // Overlay-Tabs
+      const btns = document.querySelectorAll('#hero-alab .tab-btn');
+      const panels = document.querySelectorAll('#hero-alab .tab-panel');
+      btns.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          btns.forEach(b=>b.classList.remove('active'));
+          panels.forEach(p=>p.classList.remove('show'));
+          btn.classList.add('active');
+          const sel = btn.getAttribute('data-panel');
+          const panel = document.querySelector(sel);
+          if(panel){ panel.classList.add('show'); }
+          pushEvent(btn.getAttribute('data-gtm-event') || 'overlay_tab', btn.getAttribute('data-gtm-label') || 'tab');
+        });
+      });
+    })();
+  </script>
+</section>
+<!-- === Ende Hero === -->
